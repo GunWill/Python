@@ -20,7 +20,7 @@ def composite_trapezoid(f, a, b, N):
 N_trap = 10
 I_trap = composite_trapezoid(y, A, B, N_trap)
 for N in (50, 100, 1000):
-    print(f"Trapezoid (N={N:<4}) = {composite_trapezoid(y, A, B, N):.10f}")
+    print(f"Trapezoid Result (N={N:<4}) = {composite_trapezoid(y, A, B, N):.10f}")
 
 #Composite gauss4
 gauss_nodes = np.array([-0.8611363115940526, -0.3399810435848563,
@@ -40,7 +40,7 @@ def composite_gauss4(f, a, b, N):
     return total
 
 I_gauss = composite_gauss4(y, A, B, 3)
-print(f"Gauss 4-pt (N = 3) = {I_gauss:.10f}")
+print(f"Gauss 4-pt Result (N = 3) = {I_gauss:.10f}")
 
 #Adaptive simpson
 def simpson(f, a, b):
@@ -58,14 +58,14 @@ def adaptive_simpson(f, a, b, tol, depth=0, max_depth = 50):
         return left + right + diff / 15 #Accept and add richardson correction for extra efficiency
     return (adaptive_simpson(f, a, m, tol/2, depth + 1, max_depth) + adaptive_simpson(f, m, b, tol / 2, depth + 1, max_depth)) #or recurse on each half with half tolerance
 I_adapt = adaptive_simpson(y, A, B, 1e-6)
-print(f"Adaptive Simpson (tol=1e-6) = {I_adapt:.10f}")
+print(f"Adaptive Simpson Result (tol=1e-6) = {I_adapt:.10f}")
 
 #Compare
 
-print(f"  Trapezoid N=10 : {abs(I_trap - exact_interval):.3e}")
-print(f"  Gauss 4pt  N=3 : {abs(I_gauss - exact_interval):.3e}")
-print(f"  Adaptive       : {abs(I_adapt - exact_interval):.3e}")
+print(f"Trapezoid Abs Error N=10: {abs(I_trap - exact_interval):.3e}")
+print(f"Gauss 4pt Abs Error N=3: {abs(I_gauss - exact_interval):.3e}")
+print(f"Adaptive Abs Error: {abs(I_adapt - exact_interval):.3e}")
 print("Errors vs 4/25:")
-print(f"  Trapezoid N=10 : {abs(I_trap - True_val):.3e}")
-print(f"  Gauss 4pt  N=3 : {abs(I_gauss - True_val):.3e}")
-print(f"  Adaptive       : {abs(I_adapt - True_val):.3e}")
+print(f"Trapezoid N=10: {abs(I_trap - True_val):.3e}")
+print(f"Gauss 4pt N=3: {abs(I_gauss - True_val):.3e}")
+print(f"Adaptive: {abs(I_adapt - True_val):.3e}")
